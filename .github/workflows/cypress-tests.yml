@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false # Não cancela outros browsers se um falhar
       matrix:
-        browser: [chrome] # Temporário: removido firefox para isolar o erro de compatibilidade com Chrome 131+
+        browser: [electron] # Electron é embutido no Cypress, eliminando incompatibilidades com o Chrome/Firefox do runner do GitHub Actions
 
     steps:
       # 1. Faz checkout do repositório
