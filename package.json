@@ -13,7 +13,7 @@
     "cy:run:checkout": "cypress run --spec 'cypress/e2e/checkout/**'"
   },
   "devDependencies": {
-    "cypress": "^13.6.0",
+    "cypress": "13.6.6",
     "cypress-mochawesome-reporter": "^3.8.2"
   },
   "author": "João Vitor de Souza Lemos",
