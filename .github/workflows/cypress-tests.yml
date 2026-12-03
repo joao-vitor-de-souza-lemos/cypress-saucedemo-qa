@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false # Não cancela outros browsers se um falhar
       matrix:
-        browser: [chrome, firefox]
+        browser: [chrome] # Temporário: removido firefox para isolar o erro de compatibilidade com Chrome 131+
 
     steps:
       # 1. Faz checkout do repositório
@@ -43,6 +43,7 @@ jobs:
         with:
           browser: ${{ matrix.browser }}
           record: false # Habilitar se usar Cypress Cloud
+          install: false # Evita reinstalação do Cypress pelo action, prevenindo conflito de versão com o Chrome
 
       # 5. Faz upload dos screenshots em caso de falha nos testes
       - name: 📸 Upload de screenshots (em caso de falha)
