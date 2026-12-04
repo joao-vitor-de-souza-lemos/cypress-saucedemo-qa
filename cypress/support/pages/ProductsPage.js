@@ -76,6 +76,10 @@ class ProductsPage {
      * @param {'az'|'za'|'lohi'|'hilo'} option - Opção de ordenação
      */
     sortBy(option) {
+        // Aguarda o título "Products" para garantir que o React finalizou o render
+        // completo do cabeçalho — necessário no Electron 118 headless onde o
+        // dropdown de ordenação pode aparecer após a inventory_list
+        this.pageTitle.should('have.text', 'Products')
         this.sortDropdown.select(option)
     }
 

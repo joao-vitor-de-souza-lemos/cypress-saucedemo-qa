@@ -93,7 +93,9 @@ class CartPage {
      * @param {string} productName - Nome do produto que não deve existir
      */
     shouldNotContainProduct(productName) {
-        this.cartItemNames.should('not.contain.text', productName)
+        // cy.contains(...).should('not.exist') funciona corretamente mesmo quando
+        // o carrinho está vazio (sem nenhum elemento .inventory_item_name no DOM)
+        cy.contains('.inventory_item_name', productName).should('not.exist')
     }
 
     /**

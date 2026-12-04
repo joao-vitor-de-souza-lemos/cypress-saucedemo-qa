@@ -108,6 +108,10 @@ describe('PRODUCTS — Listagem, Ordenação e Gestão do Carrinho', () => {
             productsPage.getProductButton('Sauce Labs Backpack')
               .should('have.text', 'Add to cart')
               .click()
+
+            // Re-consulta o botão após o re-render do React para evitar
+            // referência de elemento desanexada do DOM (detached from DOM)
+            productsPage.getProductButton('Sauce Labs Backpack')
               .should('have.text', 'Remove')
         })
 
