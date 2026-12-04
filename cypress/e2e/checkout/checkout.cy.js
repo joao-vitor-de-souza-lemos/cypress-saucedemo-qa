@@ -14,7 +14,6 @@ describe('CHECKOUT — Processo de Finalização de Compra', () => {
     beforeEach(function () {
         cy.fixture('checkout').as('checkout')
         cy.login('standard_user', 'secret_sauce')
-        cy.visit('/inventory.html')
         productsPage.addProductToCart('Sauce Labs Backpack')
         productsPage.goToCart()
     })

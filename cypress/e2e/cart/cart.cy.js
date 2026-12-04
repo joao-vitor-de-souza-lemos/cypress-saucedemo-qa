@@ -11,7 +11,6 @@ import cartPage from '../../support/pages/CartPage'
 describe('CART — Carrinho de Compras', () => {
     beforeEach(() => {
         cy.login('standard_user', 'secret_sauce')
-        cy.visit('/inventory.html')
     })
 
     // ---------------------------------------------------------------------------

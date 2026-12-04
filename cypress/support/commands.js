@@ -15,15 +15,17 @@
 // O cy.session() foi removido por incompatibilidade com o Electron no runner
 // do GitHub Actions: os cookies restaurados pelo session cache não eram
 // enviados nas requisições HTTP, causando 404 ao visitar /inventory.html.
-// O login direto é executado antes de cada teste que depende de autenticação,
-// sendo mais lento porém confiável em qualquer browser e ambiente de CI.
+// O login direto é executado antes de cada teste que depende de autenticação.
+// Aguarda a lista de produtos (.inventory_list) para garantir que a página
+// carregou completamente antes de prosseguir — mais robusto que verificar
+// apenas a URL.
 // -----------------------------------------------------------------------------
 Cypress.Commands.add('login', (username, password) => {
   cy.visit('/')
   cy.get('[data-test="username"]').type(username)
   cy.get('[data-test="password"]').type(password)
   cy.get('[data-test="login-button"]').click()
-  cy.url().should('include', '/inventory')
+  cy.get('.inventory_list').should('be.visible') // aguarda a listagem de produtos carregar completamente
 })
 
 // -----------------------------------------------------------------------------

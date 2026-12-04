@@ -14,7 +14,6 @@ describe('PRODUCTS — Listagem, Ordenação e Gestão do Carrinho', () => {
     // tornando a suíte significativamente mais rápida.
     beforeEach(() => {
         cy.login('standard_user', 'secret_sauce')
-        cy.visit('/inventory.html')
     })
 
     // ---------------------------------------------------------------------------
